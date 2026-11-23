@@ -1,45 +1,86 @@
 import { useState } from "react";
 import Sidebar from "./components/Sidebar";
 import Navbar from "./components/Navbar";
+import NoteCard from "./components/NoteCard";
 
 function App() {
   const [activePage, setActivePage] = useState("Dashboard");
   const [searchQuery, setSearchQuery] = useState("");
 
+  const notes = [
+    {
+      id: 1,
+      title: "Learning React",
+      content: "Practise components, props and state.",
+      category: "Study",
+      date: "Today",
+      isFavorite: false,
+    },
+    {
+      id: 2,
+      title: "Shopping List",
+      content: "Milk, bread, eggs and chicken.",
+      category: "Personal",
+      date: "Yesterday",
+      isFavorite: false,
+    },
+    {
+      id: 3,
+      title: "Project Ideas",
+      content: "Ideas for my next software development project.",
+      category: "Work",
+      date: "2 days ago",
+      isFavorite: false,
+    },
+  ];
+
+  const filteredNotes = notes.filter((note) =>
+    note.title.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
   return (
     <div className="flex min-h-screen bg-slate-50">
-      {/* Sidebar */}
       <Sidebar
         activePage={activePage}
         onNavigate={setActivePage}
       />
 
-      {/* Main content */}
       <main className="flex flex-1 flex-col">
-        {/* Navbar */}
         <Navbar
           activePage={activePage}
+          searchQuery={searchQuery}
           onSearch={setSearchQuery}
         />
 
-        {/* Page content */}
         <div className="flex-1 p-8">
-          <div className="rounded-xl border border-slate-200 bg-white p-6">
-            <h2 className="text-lg font-semibold text-slate-900">
-              Welcome to your Private Notes workspace.
+          <div className="mb-6">
+            <h2 className="text-2xl font-bold text-slate-900">
+              My Notes
             </h2>
 
-            <p className="mt-2 text-sm text-slate-500">
-              Your notes will appear here.
+            <p className="mt-1 text-sm text-slate-500">
+              Keep all your thoughts organised in one place.
             </p>
-
-            {/* Temporary search test */}
-            {searchQuery && (
-              <p className="mt-4 text-sm text-blue-600">
-                Searching for: {searchQuery}
-              </p>
-            )}
           </div>
+
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
+            {filteredNotes.map((note) => (
+              <NoteCard
+                key={note.id}
+                title={note.title}
+                content={note.content}
+                category={note.category}
+                date={note.date}
+                isFavorite={note.isFavorite}
+              />
+            ))}
+          </div>
+
+          {filteredNotes.length === 0 && (
+            <p className="mt-8 text-center text-sm text-slate-500">
+              No notes found.
+            </p>
+          )}
         </div>
       </main>
     </div>
@@ -47,3 +88,4 @@ function App() {
 }
 
 export default App;
+
