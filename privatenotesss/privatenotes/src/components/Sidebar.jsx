@@ -1,0 +1,136 @@
+
+import {
+  LayoutDashboard,
+  FileText,
+  Star,
+  Archive,
+  Trash2,
+  Settings,
+  NotebookPen,
+  Plus,
+  ChevronDown,
+} from "lucide-react";
+
+function Sidebar({ activePage, onNavigate }) {
+  const navigationItems = [
+    {
+      name: "Dashboard",
+      icon: LayoutDashboard,
+    },
+    {
+      name: "All Notes",
+      icon: FileText,
+    },
+    {
+      name: "Favorites",
+      icon: Star,
+    },
+    {
+      name: "Archived",
+      icon: Archive,
+    },
+    {
+      name: "Trash",
+      icon: Trash2,
+    },
+  ];
+
+  return (
+    <aside className="flex h-screen w-64 flex-col border-r border-slate-200 bg-white px-4 py-5">
+
+      {/* Logo */}
+      <div className="mb-8 flex items-center gap-3 px-2">
+        <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-600 text-white">
+          <NotebookPen size={22} />
+        </div>
+
+        <div>
+          <h1 className="text-lg font-bold text-slate-900">
+            Jotted
+          </h1>
+
+          <p className="text-xs text-slate-500">
+            Private workspace
+          </p>
+        </div>
+      </div>
+
+      {/* Create note button */}
+      <button
+        className="mb-6 flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-3 text-sm font-medium text-white transition hover:bg-blue-700"
+      >
+        <Plus size={18} />
+        Create new note
+      </button>
+
+      {/* Navigation */}
+      <nav className="flex-1 space-y-1">
+
+        <p className="mb-3 px-3 text-xs font-semibold uppercase tracking-wider text-slate-400">
+          Workspace
+        </p>
+
+        {navigationItems.map((item) => {
+          const Icon = item.icon;
+
+          const isActive = activePage === item.name;
+
+          return (
+            <button
+              key={item.name}
+              onClick={() => onNavigate(item.name)}
+              className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
+                isActive
+                  ? "bg-blue-50 text-blue-600"
+                  : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+              }`}
+            >
+              <Icon size={18} />
+
+              <span>{item.name}</span>
+            </button>
+          );
+        })}
+      </nav>
+
+      {/* Settings */}
+      <div className="mb-4 border-t border-slate-200 pt-4">
+        <button
+          onClick={() => onNavigate("Settings")}
+          className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
+            activePage === "Settings"
+              ? "bg-blue-50 text-blue-600"
+              : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+          }`}
+        >
+          <Settings size={18} />
+          Settings
+        </button>
+      </div>
+
+      {/* User profile */}
+      <div className="flex items-center justify-between rounded-xl border border-slate-200 p-3">
+        <div className="flex items-center gap-3">
+          <div className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-100 text-sm font-semibold text-blue-700">
+            N
+          </div>
+
+          <div>
+            <p className="text-sm font-medium text-slate-900">
+              Ntokozo
+            </p>
+
+            <p className="text-xs text-slate-500">
+              Personal account
+            </p>
+          </div>
+        </div>
+
+        <ChevronDown size={16} className="text-slate-400" />
+      </div>
+
+    </aside>
+  );
+}
+
+export default Sidebar;
