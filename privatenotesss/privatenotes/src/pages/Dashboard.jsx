@@ -1,19 +1,39 @@
 import { FileText, Star, Archive } from "lucide-react";
 import NoteCard from "../components/NoteCard";
-import Button from "../components/Button";
 
-function Dashboard({ notes, onNavigate }) {
-  const totalNotes = notes.length;
+function Dashboard({
+  notes,
+  searchQuery,
+  onNavigate,
+  onEdit,
+  onToggleFavorite,
+  onArchive,
+  onDelete,
+}) {
+  const activeNotes = notes.filter(
+    (note) => !note.isDeleted
+  );
 
-  const favoriteNotes = notes.filter(
+  const totalNotes = activeNotes.length;
+
+  const favoriteNotes = activeNotes.filter(
     (note) => note.isFavorite
   ).length;
 
-  const archivedNotes = notes.filter(
+  const archivedNotes = activeNotes.filter(
     (note) => note.isArchived
   ).length;
 
-  const recentNotes = notes.slice(0, 3);
+  const recentNotes = activeNotes
+    .filter(
+      (note) =>
+        !note.isArchived &&
+        (
+          note.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          note.content.toLowerCase().includes(searchQuery.toLowerCase())
+        )
+    )
+    .slice(0, 3);
 
   return (
     <div className="space-y-8">
@@ -21,7 +41,7 @@ function Dashboard({ notes, onNavigate }) {
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <h2 className="text-2xl font-bold text-slate-900">
-            Welcome back, Ntokozo 👋
+            Welcome back, Ntokozo
           </h2>
 
           <p className="mt-1 text-sm text-slate-500">
@@ -29,11 +49,12 @@ function Dashboard({ notes, onNavigate }) {
           </p>
         </div>
 
-        <Button
+        <button
           onClick={() => onNavigate("Create Note")}
+          className="rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700"
         >
           Create a note
-        </Button>
+        </button>
       </div>
 
       {/* Statistics */}
@@ -121,11 +142,18 @@ function Dashboard({ notes, onNavigate }) {
           {recentNotes.map((note) => (
             <NoteCard
               key={note.id}
+              id={note.id}
               title={note.title}
               content={note.content}
               category={note.category}
               date={note.date}
               isFavorite={note.isFavorite}
+              isArchived={note.isArchived}
+              isDeleted={note.isDeleted}
+              onEdit={onEdit}
+              onToggleFavorite={onToggleFavorite}
+              onArchive={onArchive}
+              onDelete={onDelete}
             />
           ))}
         </div>
@@ -138,11 +166,11 @@ function Dashboard({ notes, onNavigate }) {
             />
 
             <h4 className="mt-3 font-medium text-slate-900">
-              No notes yet
+              No matching notes
             </h4>
 
             <p className="mt-1 text-sm text-slate-500">
-              Create your first note to get started.
+              Try another search or create a new note.
             </p>
           </div>
         )}

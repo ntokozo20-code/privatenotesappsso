@@ -1,14 +1,23 @@
 import { useState } from "react";
 import Sidebar from "./components/Sidebar";
 import Navbar from "./components/Navbar";
-import NoteCard from "./components/NoteCard";
 import Dashboard from "./pages/Dashboard";
+import AllNotes from "./pages/AllNotes";
+import Favorites from "./pages/Favourites";
+import Archived from "./pages/Archived";
+import Trash from "./pages/Trash";
+import Settings from "./pages/Settings";
+import CreateNote from "./pages/CreateNote";
+import EditNote from "./pages/EditNote";
 
 function App() {
   const [activePage, setActivePage] = useState("Dashboard");
   const [searchQuery, setSearchQuery] = useState("");
 
-  const notes = [
+  const [selectedNote, setSelectedNote] = useState(null);
+  const [previousPage, setPreviousPage] = useState("All Notes");
+
+  const [notes, setNotes] = useState([
     {
       id: 1,
       title: "Learning React",
@@ -17,6 +26,7 @@ function App() {
       date: "Today",
       isFavorite: false,
       isArchived: false,
+      isDeleted: false,
     },
     {
       id: 2,
@@ -26,6 +36,7 @@ function App() {
       date: "Yesterday",
       isFavorite: true,
       isArchived: false,
+      isDeleted: false,
     },
     {
       id: 3,
@@ -35,12 +46,107 @@ function App() {
       date: "2 days ago",
       isFavorite: true,
       isArchived: true,
+      isDeleted: false,
     },
-  ];
+  ]);
 
-  const filteredNotes = notes.filter((note) =>
-    note.title.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  // Create a new note
+  const handleCreateNote = (noteData) => {
+    const newNote = {
+      id: Date.now(),
+      title: noteData.title,
+      content: noteData.content,
+      category: noteData.category,
+      date: "Today",
+      isFavorite: false,
+      isArchived: false,
+      isDeleted: false,
+    };
+
+    setNotes((previousNotes) => [newNote, ...previousNotes]);
+    setSearchQuery("");
+    setActivePage("All Notes");
+  };
+
+  // Find the note we want to edit
+  const handleEditNote = (noteId) => {
+    const noteToEdit = notes.find((note) => note.id === noteId);
+
+    if (noteToEdit) {
+      setSelectedNote(noteToEdit);
+      setPreviousPage(activePage);
+      setActivePage("Edit Note");
+    }
+  };
+
+  // Save changes to an existing note
+  const handleUpdateNote = (updatedNote) => {
+    setNotes((previousNotes) =>
+      previousNotes.map((note) =>
+        note.id === updatedNote.id ? updatedNote : note
+      )
+    );
+
+    setSelectedNote(null);
+    setActivePage(previousPage);
+  };
+
+  // Cancel editing
+  const handleCancelEdit = () => {
+    setSelectedNote(null);
+    setActivePage(previousPage);
+  };
+
+  // Add or remove a note from Favorites
+  const handleToggleFavorite = (noteId) => {
+    setNotes((previousNotes) =>
+      previousNotes.map((note) =>
+        note.id === noteId
+          ? { ...note, isFavorite: !note.isFavorite }
+          : note
+      )
+    );
+  };
+
+  // Archive or unarchive a note
+  const handleArchiveNote = (noteId) => {
+    setNotes((previousNotes) =>
+      previousNotes.map((note) =>
+        note.id === noteId
+          ? { ...note, isArchived: !note.isArchived }
+          : note
+      )
+    );
+  };
+
+  // Move a note to Trash
+  const handleDeleteNote = (noteId) => {
+    setNotes((previousNotes) =>
+      previousNotes.map((note) =>
+        note.id === noteId
+          ? { ...note, isDeleted: true }
+          : note
+      )
+    );
+  };
+
+  // Restore a note from Trash
+  const handleRestoreNote = (noteId) => {
+    setNotes((previousNotes) =>
+      previousNotes.map((note) =>
+        note.id === noteId
+          ? { ...note, isDeleted: false }
+          : note
+      )
+    );
+  };
+
+  // Permanently delete a note
+  const handlePermanentDelete = (noteId) => {
+    setNotes((previousNotes) =>
+      previousNotes.filter((note) => note.id !== noteId)
+    );
+  };
 
   return (
     <div className="flex min-h-screen bg-slate-50">
@@ -60,39 +166,86 @@ function App() {
           <div className="flex-1 p-8">
             <Dashboard
               notes={notes}
+              searchQuery={searchQuery}
               onNavigate={setActivePage}
+              onEdit={handleEditNote}
+              onToggleFavorite={handleToggleFavorite}
+              onArchive={handleArchiveNote}
+              onDelete={handleDeleteNote}
+            />
+          </div>
+        ) : activePage === "All Notes" ? (
+          <div className="flex-1 p-8">
+            <AllNotes
+              notes={notes}
+              searchQuery={searchQuery}
+              onNavigate={setActivePage}
+              onEdit={handleEditNote}
+              onToggleFavorite={handleToggleFavorite}
+              onArchive={handleArchiveNote}
+              onDelete={handleDeleteNote}
+            />
+          </div>
+        ) : activePage === "Favorites" ? (
+          <div className="flex-1 p-8">
+            <Favorites
+              notes={notes}
+              searchQuery={searchQuery}
+              onEdit={handleEditNote}
+              onToggleFavorite={handleToggleFavorite}
+              onArchive={handleArchiveNote}
+              onDelete={handleDeleteNote}
+            />
+          </div>
+        ) : activePage === "Archived" ? (
+          <div className="flex-1 p-8">
+            <Archived
+              notes={notes}
+              searchQuery={searchQuery}
+              onEdit={handleEditNote}
+              onToggleFavorite={handleToggleFavorite}
+              onArchive={handleArchiveNote}
+              onDelete={handleDeleteNote}
+            />
+          </div>
+        ) : activePage === "Trash" ? (
+          <div className="flex-1 p-8">
+            <Trash
+              notes={notes}
+              searchQuery={searchQuery}
+              onRestore={handleRestoreNote}
+              onPermanentDelete={handlePermanentDelete}
+            />
+          </div>
+        ) : activePage === "Settings" ? (
+          <div className="flex-1 p-8">
+            <Settings />
+          </div>
+        ) : activePage === "Create Note" ? (
+          <div className="flex-1 p-8">
+            <CreateNote
+              onSave={handleCreateNote}
+              onCancel={() => setActivePage("Dashboard")}
+            />
+          </div>
+        ) : activePage === "Edit Note" && selectedNote ? (
+          <div className="flex-1 p-8">
+            <EditNote
+              key={selectedNote.id}
+              note={selectedNote}
+              onSave={handleUpdateNote}
+              onCancel={handleCancelEdit}
             />
           </div>
         ) : (
           <div className="flex-1 p-8">
-            <div className="mb-6">
-              <h2 className="text-2xl font-bold text-slate-900">
-                My Notes
-              </h2>
+            <h2 className="text-2xl font-bold text-slate-900">
+              {activePage}
+            </h2>
 
-              <p className="mt-1 text-sm text-slate-500">
-                Keep all your thoughts organised in one place.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
-              {filteredNotes.map((note) => (
-                <NoteCard
-                  key={note.id}
-                  title={note.title}
-                  content={note.content}
-                  category={note.category}
-                  date={note.date}
-                  isFavorite={note.isFavorite}
-                />
-              ))}
-            </div>
-
-            {filteredNotes.length === 0 && (
-              <p className="mt-8 text-center text-sm text-slate-500">
-                No notes found.
-              </p>
-            )}
+            <p className="mt-2 text-sm text-slate-500">
+              This page is coming soon.
+            </p>
           </div>
         )}
       </main>
@@ -101,4 +254,3 @@ function App() {
 }
 
 export default App;
-
