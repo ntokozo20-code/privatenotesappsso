@@ -56,12 +56,15 @@ function Sidebar({ activePage, onNavigate }) {
       </div>
 
       {/* Create note button */}
-      <button
-        className="mb-6 flex items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-3 text-sm font-medium text-white transition hover:bg-blue-700"
-      >
-        <Plus size={18} />
-        Create new note
-      </button>
+      <div className="mb-6">
+        <button
+          onClick={() => onNavigate("Create Note")}
+          className="flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700"
+        >
+          <Plus size={18} />
+          Create new note
+        </button>
+      </div>
 
       {/* Navigation */}
       <nav className="flex-1 space-y-1">
