@@ -17,7 +17,7 @@ function Trash({
   );
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6 sm:space-y-8">
       {/* Page heading */}
       <div className="flex items-center gap-3">
         <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-red-100 text-red-600">
@@ -63,7 +63,7 @@ function Trash({
           ))}
         </div>
       ) : (
-        <div className="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center">
+        <div className="rounded-xl border border-dashed border-slate-300 bg-white p-6 text-center sm:p-10">
           <FileText size={36} className="mx-auto text-slate-400" />
 
           <h3 className="mt-3 font-semibold text-slate-900">

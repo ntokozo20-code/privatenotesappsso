@@ -11,7 +11,7 @@ import {
   ChevronDown,
 } from "lucide-react";
 
-function Sidebar({ activePage, onNavigate }) {
+function Sidebar({ activePage, onNavigate, isOpen, onClose }) {
   const navigationItems = [
     {
       name: "Dashboard",
@@ -36,7 +36,21 @@ function Sidebar({ activePage, onNavigate }) {
   ];
 
   return (
-    <aside className="flex h-screen w-64 flex-col border-r border-slate-200 bg-white px-4 py-5">
+    <>
+      {isOpen && (
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close navigation menu"
+          className="fixed inset-0 z-40 bg-slate-950/40 lg:hidden"
+        />
+      )}
+
+      <aside
+        className={`fixed inset-y-0 left-0 z-50 flex h-screen w-72 max-w-[85vw] shrink-0 flex-col overflow-y-auto border-r border-slate-200 bg-white px-4 py-5 transition-transform duration-200 lg:static lg:visible lg:z-auto lg:h-screen lg:w-64 lg:max-w-none lg:translate-x-0 ${
+          isOpen ? "visible translate-x-0" : "invisible -translate-x-full"
+        }`}
+      >
 
       {/* Logo */}
       <div className="mb-8 flex items-center gap-3 px-2">
@@ -58,7 +72,10 @@ function Sidebar({ activePage, onNavigate }) {
       {/* Create note button */}
       <div className="mb-6">
         <button
-          onClick={() => onNavigate("Create Note")}
+          onClick={() => {
+            onNavigate("Create Note");
+            onClose?.();
+          }}
           className="flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-4 py-2.5 text-sm font-medium text-white transition hover:bg-blue-700"
         >
           <Plus size={18} />
@@ -81,7 +98,10 @@ function Sidebar({ activePage, onNavigate }) {
           return (
             <button
               key={item.name}
-              onClick={() => onNavigate(item.name)}
+              onClick={() => {
+                onNavigate(item.name);
+                onClose?.();
+              }}
               className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
                 isActive
                   ? "bg-blue-50 text-blue-600"
@@ -99,7 +119,10 @@ function Sidebar({ activePage, onNavigate }) {
       {/* Settings */}
       <div className="mb-4 border-t border-slate-200 pt-4">
         <button
-          onClick={() => onNavigate("Settings")}
+          onClick={() => {
+            onNavigate("Settings");
+            onClose?.();
+          }}
           className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition ${
             activePage === "Settings"
               ? "bg-blue-50 text-blue-600"
@@ -132,7 +155,8 @@ function Sidebar({ activePage, onNavigate }) {
         <ChevronDown size={16} className="text-slate-400" />
       </div>
 
-    </aside>
+      </aside>
+    </>
   );
 }
 

@@ -36,12 +36,12 @@ function Dashboard({
     .slice(0, 3);
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6 sm:space-y-8">
       {/* Welcome section */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <h2 className="text-2xl font-bold text-slate-900">
-            Welcome back, Ntokozo
+            Welcome back
           </h2>
 
           <p className="mt-1 text-sm text-slate-500">
@@ -119,7 +119,7 @@ function Dashboard({
 
       {/* Recent Notes */}
       <section>
-        <div className="mb-5 flex items-center justify-between">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <div>
             <h3 className="text-lg font-semibold text-slate-900">
               Recent Notes
@@ -159,7 +159,7 @@ function Dashboard({
         </div>
 
         {recentNotes.length === 0 && (
-          <div className="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center">
+          <div className="rounded-xl border border-dashed border-slate-300 bg-white p-6 text-center sm:p-10">
             <FileText
               size={32}
               className="mx-auto text-slate-400"

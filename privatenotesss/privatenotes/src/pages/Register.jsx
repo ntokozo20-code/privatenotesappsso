@@ -19,33 +19,55 @@ function Register({ onNavigate }) {
 
   const [errorMessage, setErrorMessage] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
 
     setErrorMessage("");
     setSuccessMessage("");
 
-    // Check whether the passwords match
     if (password !== confirmPassword) {
       setErrorMessage("Your passwords do not match.");
       return;
     }
 
-    // Registration will be connected to Supabase later
-    setSuccessMessage(
-      "Your details are valid! Account registration will be connected soon."
-    );
+    setIsSubmitting(true);
 
-    console.log({
-      fullName,
-      email,
-      password,
-    });
+    try {
+      const response = await fetch(
+        "http://localhost:5000/api/auth/register",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            fullName,
+            email,
+            password,
+          }),
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || data.message || "Registration failed");
+      }
+
+      setSuccessMessage(
+        data.message || "Registration successful! Please check your email."
+      );
+    } catch (error) {
+      setErrorMessage(error.message || "Something went wrong. Please try again.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-10">
+    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4 py-6 sm:py-10">
       <div className="w-full max-w-md">
 
         {/* Logo */}
@@ -64,7 +86,7 @@ function Register({ onNavigate }) {
         </div>
 
         {/* Registration form */}
-        <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
           <h2 className="text-2xl font-bold text-slate-900">
             Create an account
           </h2>
@@ -210,9 +232,10 @@ function Register({ onNavigate }) {
             {/* Submit */}
             <button
               type="submit"
-              className="w-full rounded-lg bg-blue-600 py-3 text-sm font-semibold text-white transition hover:bg-blue-700"
+              disabled={isSubmitting}
+              className="w-full rounded-lg bg-blue-600 py-3 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
             >
-              Create account
+              {isSubmitting ? "Creating account..." : "Create account"}
             </button>
           </form>
 

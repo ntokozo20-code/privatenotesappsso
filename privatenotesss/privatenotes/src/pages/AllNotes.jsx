@@ -22,7 +22,7 @@ function AllNotes({
   );
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6 sm:space-y-8">
 
       {/* Page heading */}
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
@@ -77,7 +77,7 @@ function AllNotes({
           ))}
         </div>
       ) : (
-        <div className="rounded-xl border border-dashed border-slate-300 bg-white p-10 text-center">
+        <div className="rounded-xl border border-dashed border-slate-300 bg-white p-6 text-center sm:p-10">
           <FileText
             size={36}
             className="mx-auto text-slate-400"

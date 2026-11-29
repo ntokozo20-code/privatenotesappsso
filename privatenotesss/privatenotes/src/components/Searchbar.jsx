@@ -2,7 +2,7 @@ import { Search, X } from "lucide-react";
 
 function SearchBar({ searchQuery, onSearch }) {
   return (
-    <div className="flex w-full max-w-md items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 px-4 py-2.5 transition focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-100">
+    <div className="flex w-full min-w-0 max-w-none items-center gap-3 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2.5 transition focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-100 sm:px-4 lg:max-w-md">
 
       <Search size={18} className="shrink-0 text-slate-400" />
 

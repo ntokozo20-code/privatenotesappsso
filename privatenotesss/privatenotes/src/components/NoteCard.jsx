@@ -40,15 +40,15 @@ function NoteCard({
   };
 
   return (
-    <div className="relative rounded-xl border border-slate-200 bg-white p-5 transition hover:-translate-y-1 hover:shadow-md">
+    <div className="relative min-w-0 rounded-xl border border-slate-200 bg-white p-4 transition hover:-translate-y-1 hover:shadow-md sm:p-5">
 
       {/* Card header */}
-      <div className="mb-4 flex items-center justify-between">
-        <span className="rounded-md bg-blue-50 px-3 py-1 text-xs font-medium text-blue-600">
+      <div className="mb-4 flex min-w-0 items-center justify-between gap-2">
+        <span className="max-w-[45%] truncate rounded-md bg-blue-50 px-3 py-1 text-xs font-medium text-blue-600">
           {category}
         </span>
 
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2">
 
           {/* Favorite button */}
           {!isInTrash && (
@@ -209,11 +209,11 @@ function NoteCard({
       )}
 
       {/* Note content */}
-      <h3 className="text-base font-semibold text-slate-900">
+      <h3 className="break-words text-base font-semibold text-slate-900">
         {title}
       </h3>
 
-      <p className="mt-2 line-clamp-2 text-sm leading-6 text-slate-500">
+      <p className="mt-2 line-clamp-2 break-words text-sm leading-6 text-slate-500">
         {content}
       </p>
 

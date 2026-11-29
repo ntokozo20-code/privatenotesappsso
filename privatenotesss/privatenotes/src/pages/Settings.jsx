@@ -85,7 +85,7 @@ function Settings() {
   };
 
   return (
-    <div className="max-w-4xl space-y-8">
+    <div className="w-full max-w-4xl space-y-6 sm:space-y-8">
       {/* Page heading */}
       <div>
         <h2 className="text-2xl font-bold text-slate-900">
@@ -97,7 +97,7 @@ function Settings() {
       </div>
 
       {/* Profile settings */}
-      <section className="rounded-xl border border-slate-200 bg-white p-6">
+      <section className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6">
         <div className="mb-6 flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-blue-600">
             <User size={20} />
@@ -140,7 +140,7 @@ function Settings() {
       </section>
 
       {/* Appearance settings */}
-      <section className="rounded-xl border border-slate-200 bg-white p-6">
+      <section className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6">
         <div className="mb-6 flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-purple-50 text-purple-600">
             <Palette size={20} />
@@ -172,7 +172,7 @@ function Settings() {
       </section>
 
       {/* Notification settings */}
-      <section className="rounded-xl border border-slate-200 bg-white p-6">
+      <section className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6">
         <div className="mb-6 flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-50 text-amber-600">
             <Bell size={20} />
@@ -209,7 +209,7 @@ function Settings() {
       </section>
 
       {/* Account information */}
-      <section className="rounded-xl border border-slate-200 bg-white p-6">
+      <section className="rounded-xl border border-slate-200 bg-white p-4 sm:p-6">
         <div className="flex items-center gap-3">
           <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-green-50 text-green-600">
             <Shield size={20} />

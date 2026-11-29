@@ -32,7 +32,6 @@ app.post("/api/auth/register", async (req, res) => {
   try {
     const { fullName, email, password } = req.body;
 
-    // Check required fields
     if (
       typeof fullName !== "string" ||
       !fullName.trim() ||
@@ -46,18 +45,17 @@ app.post("/api/auth/register", async (req, res) => {
       });
     }
 
-    // Check password length
     if (password.length < 6) {
       return res.status(400).json({
         message: "Password must be at least 6 characters",
       });
     }
 
-    // Register user with Supabase
     const { data, error } = await supabaseAuth.auth.signUp({
       email: email.trim(),
       password,
       options: {
+        emailRedirectTo: "http://localhost:5173",
         data: {
           full_name: fullName.trim(),
         },
@@ -72,7 +70,7 @@ app.post("/api/auth/register", async (req, res) => {
     }
 
     res.status(201).json({
-      message: "Registration successful!",
+      message: "Registration successful! Please check your email to confirm your account.",
       user: data.user,
       session: data.session,
     });
@@ -89,7 +87,6 @@ app.post("/api/auth/login", async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    // Check required fields
     if (
       typeof email !== "string" ||
       !email.trim() ||
@@ -101,7 +98,6 @@ app.post("/api/auth/login", async (req, res) => {
       });
     }
 
-    // Login with Supabase
     const { data, error } = await supabaseAuth.auth.signInWithPassword({
       email: email.trim(),
       password,
@@ -239,25 +235,54 @@ app.get("/api/notes", authenticateUser, async (req, res) => {
 app.put("/api/notes/:id", authenticateUser, async (req, res) => {
   try {
     const { id } = req.params;
-    const { title, content, category } = req.body;
 
+    const {
+      title,
+      content,
+      category,
+      is_favorite,
+      is_archived,
+      is_deleted,
+    } = req.body;
+
+    // Validate note information
     if (
       (title !== undefined &&
         (typeof title !== "string" || !title.trim())) ||
       (content !== undefined &&
         (typeof content !== "string" || !content.trim())) ||
-      (category !== undefined && typeof category !== "string")
+      (category !== undefined &&
+        typeof category !== "string") ||
+      (is_favorite !== undefined &&
+        typeof is_favorite !== "boolean") ||
+      (is_archived !== undefined &&
+        typeof is_archived !== "boolean") ||
+      (is_deleted !== undefined &&
+        typeof is_deleted !== "boolean")
     ) {
       return res.status(400).json({
         message: "Invalid note information",
       });
     }
 
+    // Prepare the fields to update
     const updates = {};
 
     if (title !== undefined) updates.title = title.trim();
     if (content !== undefined) updates.content = content.trim();
     if (category !== undefined) updates.category = category;
+
+    if (is_favorite !== undefined) {
+      updates.is_favorite = is_favorite;
+    }
+
+    if (is_archived !== undefined) {
+      updates.is_archived = is_archived;
+    }
+
+    if (is_deleted !== undefined) {
+      updates.is_deleted = is_deleted;
+    }
 
     if (Object.keys(updates).length === 0) {
       return res.status(400).json({
@@ -295,6 +320,44 @@ app.put("/api/notes/:id", authenticateUser, async (req, res) => {
   } catch (error) {
     res.status(500).json({
       message: "Server error",
+      error: error.message,
+    });
+  }
+});
+
+// Permanently delete a note
+app.delete("/api/notes/:id", authenticateUser, async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const { data, error } = await supabase
+      .from("notes")
+      .delete()
+      .eq("id", id)
+      .eq("user_id", req.user.id)
+      .select("id")
+      .maybeSingle();
+
+    if (error) {
+      return res.status(500).json({
+        message: "Failed to permanently delete note",
+        error: error.message,
+      });
+    }
+
+    if (!data) {
+      return res.status(404).json({
+        message: "Note not found",
+      });
+    }
+
+    res.status(200).json({
+      message: "Note permanently deleted successfully!",
+      id: data.id,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: "Server error while deleting note",
       error: error.message,
     });
   }
