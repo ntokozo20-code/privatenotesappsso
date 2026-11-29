@@ -1,13 +1,21 @@
 import { useState } from "react";
-import { NotebookPen, Mail, Lock, Eye, EyeOff } from "lucide-react";
+import {
+  NotebookPen,
+  Mail,
+  Lock,
+  Eye,
+  EyeOff,
+} from "lucide-react";
 
-function Login({ onNavigate }) {
+function Login({ onNavigate, onLogin }) {
   const [showPassword, setShowPassword] = useState(false);
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    alert("Login will be connected to Supabase soon!");
+    onLogin();
   };
 
   return (
@@ -55,6 +63,8 @@ function Login({ onNavigate }) {
 
                 <input
                   type="email"
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
                   placeholder="you@example.com"
                   required
                   className="w-full rounded-lg border border-slate-200 py-3 pl-10 pr-4 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
@@ -76,6 +86,8 @@ function Login({ onNavigate }) {
 
                 <input
                   type={showPassword ? "text" : "password"}
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
                   placeholder="Enter your password"
                   required
                   className="w-full rounded-lg border border-slate-200 py-3 pl-10 pr-11 text-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"

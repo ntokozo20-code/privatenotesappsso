@@ -9,11 +9,14 @@ import Trash from "./pages/Trash";
 import Settings from "./pages/Settings";
 import CreateNote from "./pages/CreateNote";
 import EditNote from "./pages/EditNote";
+import Login from "./pages/Login";
+import Register from "./pages/Register";
 
 function App() {
-  const [activePage, setActivePage] = useState("Dashboard");
-  const [searchQuery, setSearchQuery] = useState("");
+  const [activePage, setActivePage] = useState("Login");
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
 
+  const [searchQuery, setSearchQuery] = useState("");
   const [selectedNote, setSelectedNote] = useState(null);
   const [previousPage, setPreviousPage] = useState("All Notes");
 
@@ -49,6 +52,19 @@ function App() {
       isDeleted: false,
     },
   ]);
+
+  // Temporary login handler
+  const handleLogin = () => {
+    setIsLoggedIn(true);
+    setActivePage("Dashboard");
+  };
+
+  // Temporary logout handler
+  const handleLogout = () => {
+    setIsLoggedIn(false);
+    setActivePage("Login");
+    setSearchQuery("");
+  };
 
   // Create a new note
   const handleCreateNote = (noteData) => {
@@ -148,6 +164,15 @@ function App() {
     );
   };
 
+  // Show Login and Register without the dashboard layout
+  if (!isLoggedIn) {
+    return activePage === "Register" ? (
+      <Register onNavigate={setActivePage} />
+    ) : (
+      <Login onNavigate={setActivePage} onLogin={handleLogin} />
+    );
+  }
+
   return (
     <div className="flex min-h-screen bg-slate-50">
       <Sidebar
@@ -246,6 +271,15 @@ function App() {
             <p className="mt-2 text-sm text-slate-500">
               This page is coming soon.
             </p>
+
+            {activePage === "Settings" && (
+              <button
+                onClick={handleLogout}
+                className="mt-6 rounded-lg bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700"
+              >
+                Log out
+              </button>
+            )}
           </div>
         )}
       </main>
